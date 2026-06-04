@@ -17,7 +17,7 @@ import rs.edu.raf.rma.networking.HttpClientFactory
 import rs.edu.raf.rma.networking.ShowtimeApi
 import rs.edu.raf.rma.networking.createShowtimeApi
 
-const val SHOWTIME_BASE_URL = "https://rma.finlab.rs/movies/"
+const val SHOWTIME_BASE_URL = "https://rma.finlab.rs/"
 
 val networkingModule = module {
 
@@ -34,7 +34,7 @@ val networkingModule = module {
 
     single<ShowtimeApi> {
         Ktorfit.Builder()
-            .httpClient(get<HttpClient>(Qualifiers.Unauthenticated))
+            .httpClient(get<HttpClient>(Qualifiers.Authenticated))
             .baseUrl(SHOWTIME_BASE_URL)
             .build()
             .createShowtimeApi()

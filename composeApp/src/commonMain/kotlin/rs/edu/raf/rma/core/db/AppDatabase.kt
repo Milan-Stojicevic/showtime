@@ -6,12 +6,18 @@ import androidx.room.RoomDatabase
 import androidx.room.RoomDatabaseConstructor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import rs.edu.raf.rma.movies.db.ActorEntity
+import rs.edu.raf.rma.movies.db.GenreEntity
 import rs.edu.raf.rma.movies.db.MovieDao
 import rs.edu.raf.rma.movies.db.MovieEntity
+import rs.edu.raf.rma.movies.db.MovieGenreCrossRef
 
 @Database(
     entities = [
         MovieEntity::class,
+        GenreEntity::class,
+        MovieGenreCrossRef::class,
+        ActorEntity::class,
     ],
     version = 1,
     exportSchema = true,

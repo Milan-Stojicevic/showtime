@@ -21,9 +21,25 @@ fun NavGraphBuilder.authNavGraph(
         )
     }
     composable(LOGIN_ROUTE) {
-        LoginScreen(onLoginSuccess = onAuthSuccess)
+        LoginScreen(
+            onLoginSuccess = onAuthSuccess,
+            onNavigateBack = { navController.navigateUp() },
+            onNavigateToRegister = {
+                navController.navigate(REGISTER_ROUTE) {
+                    popUpTo(LOGIN_ROUTE) { inclusive = true }
+                }
+            },
+        )
     }
     composable(REGISTER_ROUTE) {
-        RegisterScreen(onRegisterSuccess = onAuthSuccess)
+        RegisterScreen(
+            onRegisterSuccess = onAuthSuccess,
+            onNavigateBack = { navController.navigateUp() },
+            onNavigateToLogin = {
+                navController.navigate(LOGIN_ROUTE) {
+                    popUpTo(REGISTER_ROUTE) { inclusive = true }
+                }
+            },
+        )
     }
 }

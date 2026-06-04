@@ -5,12 +5,22 @@ import androidx.room.PrimaryKey
 
 @Entity(tableName = "movies")
 data class MovieEntity(
-    @PrimaryKey val id: Int,
+    @PrimaryKey val imdbId: String,
     val title: String,
-    val overview: String,
+    val year: Int?,
+    val imdbRating: Float?,
+    val imdbVotes: Int?,
+    val popularity: Float?,
     val posterPath: String?,
     val backdropPath: String?,
-    val releaseYear: Int?,
-    val voteAverage: Double,
+    val overview: String?,
     val runtime: Int?,
+    val language: String?,
+    val budget: Long?,
+    val revenue: Long?,
+    val trailerKey: String?,
+    // Pipe-separated image paths (backdrop) fetched on detail load
+    val imagesRaw: String?,
+    // Saved page number so we know which page this movie was fetched on
+    val page: Int,
 )

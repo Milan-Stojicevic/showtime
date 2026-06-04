@@ -1,15 +1,9 @@
 package rs.edu.raf.rma.navigation
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -20,8 +14,6 @@ import rs.edu.raf.rma.core.auth.model.AuthState
 import rs.edu.raf.rma.splash.BootState
 import rs.edu.raf.rma.splash.SplashScreen
 import rs.edu.raf.rma.splash.SplashViewModel
-
-private const val HOME_ROUTE = "home"
 
 @Composable
 fun AppNavigation() {
@@ -38,7 +30,7 @@ fun AppNavigation() {
             when (authState) {
                 AuthState.Loading -> SplashScreen()
                 AuthState.Unauthenticated -> AuthFlow()
-                is AuthState.Authenticated -> MainFlow()
+                is AuthState.Authenticated -> MainNavigation()
             }
         }
     }
@@ -50,23 +42,7 @@ private fun AuthFlow() {
     NavHost(navController = navController, startDestination = AUTH_ROUTE) {
         authNavGraph(
             navController = navController,
-            onAuthSuccess = { /* AuthStore.authState update triggers recompose to MainFlow */ },
+            onAuthSuccess = { /* State change triggers recompose to MainNavigation */ },
         )
-    }
-}
-
-@Composable
-private fun MainFlow() {
-    val navController = rememberNavController()
-    NavHost(navController = navController, startDestination = HOME_ROUTE) {
-        composable(HOME_ROUTE) {
-            // Placeholder — biće zamenjeno glavnom navigacijom sa tabovima
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text("Home — coming soon")
-            }
-        }
     }
 }

@@ -6,6 +6,8 @@ import org.koin.dsl.KoinAppDeclaration
 import rs.edu.raf.rma.auth.di.authFeatureModule
 import rs.edu.raf.rma.core.auth.di.authModule
 import rs.edu.raf.rma.core.db.di.databaseModule
+import rs.edu.raf.rma.movies.di.moviesModule
+import rs.edu.raf.rma.profile.di.profileModule
 import rs.edu.raf.rma.networking.di.networkingModule
 import rs.edu.raf.rma.splash.di.splashModule
 
@@ -18,6 +20,8 @@ fun initKoin(config: KoinAppDeclaration? = null): KoinApplication {
             authModule,
             splashModule,
             authFeatureModule,
+            moviesModule,
+            profileModule,
         )
     }
 }
